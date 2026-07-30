@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:mitaske/data/data.dart';
 class TaskWidget extends StatelessWidget {
   final void Function() onPress;
-  final String date;
-  final String subdate;
-  final String title;
-  final String subtitle;
-  final int index;
+  final Todo atodo;
 
   const TaskWidget({super.key,required this.onPress,
-  required this.date,required this.subdate,required this.title,required this.subtitle,required this.index});
+  required this.atodo});
 
   @override
   Widget build(BuildContext context) {
@@ -46,22 +42,24 @@ class TaskWidget extends StatelessWidget {
                             ),
                         ),
                         title: Padding(
-                          child: Text('${title}',style: TextStyle(
+                          child: Text('${atodo.title}',style: TextStyle(
                             
                             fontWeight: FontWeight.w500),),
                           padding: EdgeInsets.only(top: 8)),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('${subtitle}',style: TextStyle(
+                              Text('${atodo.subtitle}',style: TextStyle(
                                 fontWeight: FontWeight.w300
                               ),),
                               Align(
                                 alignment: AlignmentGeometry.centerRight,
                                 child: Column(
                                 children: [
-                                  Text('${date}',style: TextStyle(fontSize: 14),),
-                                  Text('${subdate}',style: TextStyle(fontSize: 14),)
+                                  Text('the date'),
+                                  Text('teh subdate')
+                                  //Text('${date}',style: TextStyle(fontSize: 14),),
+                                  //Text('${subdate}',style: TextStyle(fontSize: 14),)
                                 ],
                               ),
                               )
